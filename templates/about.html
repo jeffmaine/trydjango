@@ -1,0 +1,197 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About — nyxcipher{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="name">about.me()</h1>
+        <div class="prompt">>></div>
+        <p class="tagline">Python Backend AI Engineer. <span class="typing-text">Building intelligent systems.</span></p>
+    </div>
+</section>
+
+<div class="about-container">
+    <div class="about-main">
+        <section class="about-section">
+            <h2 class="about-title">Background</h2>
+            <div class="about-content">
+                {% if nyxcipher and nyxcipher.background %}
+                    {{ nyxcipher.background|linebreaks }}
+                {% else %}
+                    <p>I'm a Senior Python Backend Engineer specializing in AI systems and scalable architecture. With over 6 years of experience, I've built systems that process millions of requests daily and serve machine learning models in production environments.</p>
+                    <p>My journey started with a fascination for how code can create intelligent systems. Today, I focus on bridging the gap between machine learning research and production-ready applications.</p>
+                    <p>When I'm not coding, I contribute to open-source projects, write technical articles, and mentor aspiring developers in the Python ecosystem.</p>
+                {% endif %}
+            </div>
+        </section>
+
+        <section class="about-section">
+            <h2 class="about-title">Philosophy</h2>
+            <div class="about-content">
+                {% if nyxcipher and nyxcipher.philosophy %}
+                    {{ nyxcipher.philosophy|linebreaks }}
+                {% else %}
+                    <p>I believe in building systems that are not just functional but elegant, maintainable, and scalable. Clean code, thorough testing, and thoughtful architecture are non-negotiable in my engineering practice.</p>
+                    <p>My approach to problem-solving involves understanding the core challenge before implementing solutions. I value simplicity over complexity and prioritize solutions that are robust and easy to maintain.</p>
+                    <p>I'm passionate about the Python ecosystem and its capabilities for building everything from simple scripts to complex distributed systems.</p>
+                {% endif %}
+            </div>
+        </section>
+
+        <section class="about-section">
+            <h2 class="about-title">Technical Expertise</h2>
+            <div class="about-content">
+                {% if nyxcipher and nyxcipher.expertise %}
+                    {{ nyxcipher.expertise|linebreaks }}
+                {% else %}
+                    <div class="tech-grid">
+                        <div class="tech-item">
+                            <div class="tech-category">Backend</div>
+                            <div class="tech-list">FastAPI, Django, Flask, Celery, Redis, PostgreSQL</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-category">AI/ML</div>
+                            <div class="tech-list">PyTorch, TensorFlow, Scikit-learn, OpenCV, Transformers</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-category">Infrastructure</div>
+                            <div class="tech-list">Docker, Kubernetes, AWS, Terraform, GitHub Actions</div>
+                        </div>
+                        <div class="tech-item">
+                            <div class="tech-category">Data</div>
+                            <div class="tech-list">PostgreSQL, MongoDB, Redis, Kafka, Elasticsearch</div>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </section>
+    </div>
+
+    <aside class="about-aside">
+        <h3 class="aside-title">Details</h3>
+        
+        {% if experiences %}
+        <div class="aside-item">
+            <div class="aside-item-title">Experience</div>
+            <div class="aside-item-content">
+                <div class="timeline">
+                    {% for experience in experiences %}
+                    <div class="timeline-item">
+                        <div class="timeline-date">
+                            {% if experience.end_year %}
+                                {{ experience.start_year }} - {{ experience.end_year }}
+                            {% else %}
+                                {{ experience.start_year }} - Present
+                            {% endif %}
+                        </div>
+                        <div class="timeline-text">
+                            <strong>{{ experience.role }}</strong>
+                            {% if experience.description %}
+                                <br><small>{{ experience.description }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        {% if educations %}
+        <div class="aside-item">
+            <div class="aside-item-title">Education</div>
+            <div class="aside-item-content">
+                <div class="timeline">
+                    {% for education in educations %}
+                    <div class="timeline-item">
+                        <div class="timeline-date">{{ education.year }}</div>
+                        <div class="timeline-text">
+                            <strong>{{ education.degree }}</strong><br>
+                            {{ education.institution }}
+                            {% if education.field_of_study %}
+                                <br><small>{{ education.field_of_study }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        {% if certifications %}
+        <div class="aside-item">
+            <div class="aside-item-title">Certifications</div>
+            <div class="aside-item-content">
+                <div class="timeline">
+                    {% for certification in certifications %}
+                    <div class="timeline-item">
+                        <div class="timeline-text">
+                            <strong>{{ certification.name }}</strong>
+                            {% if certification.issuer %}
+                                <br><small>Issued by {{ certification.issuer }}</small>
+                            {% endif %}
+                            {% if certification.year %}
+                                <br><small>{{ certification.year }}</small>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="aside-item">
+            <div class="aside-item-title">Connect</div>
+            <div class="aside-item-content">
+                <div class="social-links">
+                    {% if nyxcipher and nyxcipher.github_url %}
+                    <a href="{{ nyxcipher.github_url }}" class="social-link">GitHub</a>
+                    {% endif %}
+                    {% if nyxcipher and nyxcipher.linkedin_url %}
+                    <a href="{{ nyxcipher.linkedin_url }}" class="social-link">LinkedIn</a>
+                    {% endif %}
+                    {% if nyxcipher and nyxcipher.twitter_url %}
+                    <a href="{{ nyxcipher.twitter_url }}" class="social-link">Twitter</a>
+                    {% endif %}
+                    {% if nyxcipher and nyxcipher.email %}
+                    <a href="mailto:{{ nyxcipher.email }}" class="social-link">Email</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </aside>
+</div>
+
+<section class="terminal-section">
+    <div class="terminal-header">
+        <div class="terminal-dots">
+            <div class="dot red"></div>
+            <div class="dot yellow"></div>
+            <div class="dot green"></div>
+        </div>
+        <div class="terminal-title">terminal — nyxcipher@about</div>
+    </div>
+    <div class="terminal-content">
+        <div class="terminal-line">
+            <span class="prompt">nyxcipher@about:~$</span>
+            <span class="command-history">python --version</span>
+        </div>
+        <div class="output">Python 3.11.5</div>
+        <div class="terminal-line">
+            <span class="prompt">nyxcipher@about:~$</span>
+            <span class="command-history">python -c "import this" | grep -E '(Beautiful|Simple|Complex)'</span>
+        </div>
+        <div class="output">Beautiful is better than ugly.
+Simple is better than complex.
+Complex is better than complicated.</div>
+        <div class="terminal-line">
+            <span class="prompt">nyxcipher@about:~$</span>
+            <span class="cursor">█</span>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Blog — nyxcipher{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1 class="name">blog.posts()</h1>
+        <div class="prompt">>></div>
+        <p class="tagline">Sharing knowledge about Python backends. <span class="typing-text">Writing code stories.</span></p>
+    </div>
+</section>
+
+<section class="recent-section">
+    <h2 class="section-title">latest_posts.json</h2>
+    
+    {% if blogs %}
+    <div class="loading">$ fetching {{ blogs|length }} blog posts...</div>
+    
+    <div class="project-grid">
+        {% for blog in blogs %}
+        <div class="project-card">
+            <h3 class="project-title">
+                {% if blog.url %}
+                <a href="{{ blog.url }}" style="color: inherit; text-decoration: none;">{{ blog.title }}</a>
+                {% else %}
+                {{ blog.title }}
+                {% endif %}
+            </h3>
+            <p class="project-desc">{{ blog.description }}</p>
+            {% if blog.tags %}
+            <p class="project-tech">tags: {{ blog.tags|join:", " }}</p>
+            {% endif %}
+            <div style="margin-top: 15px; color: #666; font-size: 12px;">
+                Published: {{ blog.date_published|date:"F d, Y" }} • {{ blog.read_time }}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="loading">$ no blog posts found...</div>
+    {% endif %}
+</section>
+
+<section class="terminal-section">
+    <div class="terminal-header">
+        <div class="terminal-dots">
+            <div class="dot red" onclick="closeTerminal()"></div>
+            <div class="dot yellow" onclick="minimizeTerminal()"></div>
+            <div class="dot green" onclick="maximizeTerminal()"></div>
+        </div>
+        <div class="terminal-title">terminal — nyxcipher@blog</div>
+    </div>
+    <div class="terminal-content" id="terminal">
+        <div class="terminal-line">
+            <span class="prompt">nyxcipher@blog:~$</span>
+            <input type="text" class="command-input" id="commandInput" placeholder="Type 'help' or '--help' to get started..." autocomplete="off">
+            <span class="cursor">█</span>
+        </div>
+    </div>
+</section>
+{% endblock %}
